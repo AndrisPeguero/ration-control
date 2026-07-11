@@ -1,0 +1,270 @@
+/* CONTENEDOR PRINCIPAL */
+.panel-container {
+  padding: 2rem;
+  background-color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ENCABEZADO */
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+.header-titles h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.25rem 0;
+}
+.header-titles p {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 0;
+}
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.btn-primary, .btn-secondary {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.813rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px solid transparent;
+}
+.btn-primary {
+  background-color: #0f172a;
+  color: white;
+}
+.btn-secondary {
+  background-color: white;
+  border-color: #e2e8f0;
+  color: #334155;
+}
+
+/* SECCIÓN DE FILTROS EN BLANCO */
+.filter-card-section {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+}
+.filter-section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.filter-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  position: relative;
+}
+.input-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+/* MEJORA: Etiquetas de los filtros más pequeñas y en gris sutil */
+.input-filter-group label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.05em;
+}
+.input-filter-group input, .input-filter-group select {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  color: #475569;
+  background-color: #f8fafc;
+  outline: none;
+  box-sizing: border-box;
+}
+.filter-reset-wrapper {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -0.5rem;
+}
+.btn-reset-link {
+  background: none;
+  border: none;
+  color: #ef4444;
+  font-size: 0.813rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* TARJETAS DE MÉTRICAS SUPERIORES */
+.metrics-reports-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+.report-metric-card {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+}
+/* MEJORA: Títulos de las tarjetas pequeños y atenuados */
+.rep-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+.report-metric-card h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+.report-metric-card h2.text-highlight-blue {
+  color: #3b82f6;
+}
+.report-metric-card h2.text-highlight-orange {
+  color: #ea580c;
+}
+/* MEJORA: Textos de ayuda bajo los números en gris suave y delgados */
+.rep-sub {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* DISTRIBUCIÓN DE BLOQUES INFERIORES */
+.reports-layout-split {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+.split-left-card, .split-right-card {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+}
+.split-left-card h3, .split-right-card h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 0.25rem 0;
+}
+.split-sub {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin: 0 0 1.5rem 0;
+}
+
+/* BARRAS DE PROGRESO FLUIDAS */
+.custom-bars-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.bar-row-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.bar-suc-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #475569;
+  width: 150px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bar-track-bg {
+  flex: 1;
+  background-color: #f1f5f9;
+  border-radius: 0.5rem;
+  height: 1.1rem;
+  overflow: hidden;
+}
+.bar-fill-progress {
+  background-color: #3b82f6;
+  height: 100%;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.75rem;
+  box-sizing: border-box;
+}
+.bar-percentage-tag {
+  font-size: 0.7rem;
+  color: white;
+  font-weight: 700;
+}
+.bar-total-count {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1e293b;
+  width: 50px;
+  text-align: right;
+}
+
+/* LISTADO DE RESUMEN DE EFICIENCIA (LADO DERECHO) */
+.efficiency-list-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.efficiency-item {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  padding: 0.85rem 1rem;
+}
+.eff-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+.eff-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+.eff-count {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #2563eb;
+}
+.eff-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #94a3b8; /* Cambiado a gris tenue para que coincida con la imagen */
+}
+.no-records-split-message, .efficiency-empty-state {
+  text-align: center;
+  padding: 2rem;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}

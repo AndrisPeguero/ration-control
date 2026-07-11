@@ -1,0 +1,102 @@
+<div class="users-page-container">
+  <div class="users-page-header">
+    <div>
+      <h1>Gestión de Usuarios</h1>
+      <p>Administre las cuentas de operadores, asigne sucursales y controle accesos.</p>
+    </div>
+    <button class="btn-primary" type="button" (click)="openModal()">Registrar Operador</button>
+  </div>
+
+  <div class="users-table-card">
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>NOMBRE DE USUARIO</th>
+          <th>NOMBRE COMPLETO</th>
+          <th>SUCURSAL ASIGNADA</th>
+          <th>ROL DE ACCESO</th>
+          <th>ACCIONES</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users; let i = index">
+          <td>{{ user.username }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.branch }}</td>
+          <td>
+            <span class="role-badge" [class.admin]="user.role === 'Administrador'" [class.operator]="user.role === 'Operador'">
+              {{ user.role.toUpperCase() }}
+            </span>
+          </td>
+          <td>
+            <button class="icon-btn" title="Editar usuario" (click)="openEditModal(i)">✎</button>
+            <button class="icon-btn" title="Eliminar usuario" (click)="promptDelete(i)">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="isModalOpen">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>{{ editMode ? 'Modificar Operador' : 'Registrar Nuevo Operador' }}</h2>
+        <button class="btn-close" type="button" (click)="closeModal()">✕</button>
+      </div>
+
+      <form [formGroup]="userForm" class="modal-form">
+        <div class="modal-field">
+          <label>Nombre completo</label>
+          <input type="text" formControlName="name" placeholder="Ej: Carlos Santana">
+          <span *ngIf="nameControl?.touched && nameControl?.invalid" class="field-error">Debe ingresar un nombre completo.</span>
+        </div>
+
+        <div class="modal-field">
+          <label>Nombre de usuario (Login)</label>
+          <input type="text" formControlName="username" placeholder="Ej: carlossantana">
+          <span *ngIf="usernameControl?.touched && usernameControl?.invalid" class="field-error">Debe ingresar un usuario.</span>
+        </div>
+
+        <div class="modal-field">
+          <label>Contraseña {{ editMode ? '(dejar en blanco para no modificar)' : '' }}</label>
+          <input type="password" formControlName="password" placeholder="Contraseña de acceso">
+          <span *ngIf="passwordControl?.touched && passwordControl?.invalid" class="field-error">Es necesaria una contraseña.</span>
+        </div>
+
+        <div class="modal-field">
+          <label>Asignar sucursal de comedor</label>
+          <select formControlName="branch">
+            <option *ngFor="let branch of branches" [value]="branch">{{ branch }}</option>
+          </select>
+        </div>
+
+        <div class="modal-label">Rol de acceso</div>
+        <div class="role-buttons">
+          <button type="button" class="role-pill" [class.active]="userForm.value.role === 'Operador'" (click)="userForm.patchValue({ role: 'Operador' })">Operador Regular</button>
+          <button type="button" class="role-pill" [class.active]="userForm.value.role === 'Administrador'" (click)="userForm.patchValue({ role: 'Administrador' })">Administrador</button>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" (click)="closeModal()">Cancelar</button>
+          <button type="button" class="btn-primary" (click)="saveUser()">{{ editMode ? 'Guardar Cambios' : 'Registrar Operador' }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="isDeleteModalOpen">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>¿Eliminar Operador?</h2>
+        <button class="btn-close" type="button" (click)="cancelDelete()">✕</button>
+      </div>
+      <div class="modal-form">
+        <p>Eliminar este operador removerá de forma definitiva su cuenta y todos sus registros asociados.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" (click)="cancelDelete()">Cancelar</button>
+          <button type="button" class="btn-danger" (click)="confirmDelete()">Confirmar Eliminación</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,197 @@
+<div class="history-container">
+  
+  <div class="history-header">
+    <div class="header-text">
+      <h1>Historial de Registros</h1>
+      <p>Consulte, filtre y exporte los registros diarios de raciones repartidas</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-export excel" (click)="exportExcel()">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="btn-icon">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+        </svg>
+        Exportar Excel
+      </button>
+      <button class="btn-export pdf" (click)="generatePdf()">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="btn-icon">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5-3h7.5M6.75 21a.75.75 0 0 1-.75-.75V3.75a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 .75.75v16.5a.75.75 0 0 1-.75.75H6.75Z" />
+        </svg>
+        Generar PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="filters-card">
+    <div class="filters-top-bar">
+      <div class="filters-title">
+        <span>👁️‍🗨️</span> Filtros y Búsqueda Avanzada
+      </div>
+      <button *ngIf="hasActiveFilters" class="btn-clear-filters" (click)="clearFilters()">
+        ❌ Limpiar Filtros
+      </button>
+    </div>
+    
+    <div class="filters-grid">
+      <div class="filter-group">
+        <label>BUSCAR POR TEXTO</label>
+        <div class="search-input-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" [(ngModel)]="filterText" (ngModelChange)="applyFilters()" placeholder="Ej: Juan Pérez, Norte, 150...">
+        </div>
+      </div>
+      <div class="filter-group">
+        <label>FILTRAR POR FECHA</label>
+        <input type="date" [(ngModel)]="filterDate" (ngModelChange)="applyFilters()" class="date-input">
+      </div>
+      <div class="filter-group">
+        <label>FILTRAR POR SUCURSAL</label>
+        <select [(ngModel)]="filterSucursal" (ngModelChange)="applyFilters()">
+          <option value="">Todas las sucursales</option>
+          <option value="Sucursal Norte - Comedor Central">Sucursal Norte - Comedor Central</option>
+          <option value="Sucursal Sur - Comedor Secundario">Sucursal Sur - Comedor Secundario</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>OPERADOR RESPONSABLE</label>
+        <input type="text" value="Pre-filtrado para usted" disabled class="disabled-input">
+      </div>
+    </div>
+  </div>
+
+  <div class="table-card" *ngIf="filteredHistory.length > 0">
+    <div class="table-responsive">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>FECHA</th>
+            <th>SUCURSAL</th>
+            <th>USUARIO RESPONSABLE</th>
+            <th>RACIONES REPARTIDAS</th>
+            <th>ACCIONES</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of filteredHistory">
+            <td class="date-cell">{{ item.date }}</td>
+            
+            <td class="sucursal-cell">
+              <svg 
+                xmlns="http://www.w3.org/2000/svg" 
+                fill="none" 
+                viewBox="0 0 24 24" 
+                stroke-width="1.5" 
+                stroke="currentColor" 
+                class="cell-building-icon"
+                width="18"
+                height="18">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.33-1.5 12h1.5m-18 0h18M21 21H3" />
+              </svg>
+              {{ item.sucursal }}
+            </td>
+
+            <td class="user-cell">{{ item.operator }}</td>
+            <td class="rations-cell">{{ item.rations }}</td>
+            <td class="actions-cell">
+              <button class="btn-edit" (click)="openEditModal(item)">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="edit-icon">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125" />
+                </svg>
+              </button>
+
+              <button *ngIf="isAdmin" class="btn-delete" (click)="openDeleteModal(item)" style="background: transparent; border: none; cursor: pointer; margin-left: 6px;" title="Eliminar Registro">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#ef4444" class="edit-icon" width="20" height="20">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                </svg>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-pagination">
+      <div class="pagination-info">
+        Mostrando 1-{{ filteredHistory.length }} de {{ filteredHistory.length }} registros
+      </div>
+      <div class="pagination-controls">
+        <button class="btn-page-arrow" disabled>&lt;</button>
+        <span class="page-number active">Página 1 de 1</span>
+        <button class="btn-page-arrow" disabled>&gt;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state-card" *ngIf="filteredHistory.length === 0">
+    <div class="empty-icon-wrapper">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="empty-calendar-icon">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z" />
+      </svg>
+    </div>
+    <h3>Sin registros encontrados</h3>
+    <p>No hay registros de raciones que coincidan con los filtros aplicados.</p>
+    <button class="btn-create-new" (click)="navigateToRegister()">
+      ➕ Crear Nuevo Registro
+    </button>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="isModalOpen">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Modificar Registro</h2>
+        <button class="btn-close-modal" (click)="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-row">
+          <span class="info-label">Fecha del Registro:</span>
+          <span class="info-value font-mono">{{ selectedItem?.date }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Sucursal:</span>
+          <span class="info-value text-muted">{{ selectedItem?.sucursal }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Operador:</span>
+          <span class="info-value font-semibold">{{ selectedItem?.operator }}</span>
+        </div>
+        <div class="modal-form-group">
+          <label for="modal-quantity">NUEVA CANTIDAD DE RACIONES</label>
+          <div class="modal-input-wrapper">
+            <span class="hash-prefix">#</span>
+            <input type="number" id="modal-quantity" [(ngModel)]="newRationsValue" placeholder="150">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" (click)="closeModal()">Cancelar</button>
+        <button class="btn-modal-save" (click)="saveChanges()">Guardar Cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="isDeleteModalOpen">
+    <div class="modal-card" style="max-width: 440px; padding: 24px; text-align: left; border-radius: 16px;">
+      <div style="display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px;">
+        <div style="background-color: #fef2f2; border-radius: 50%; padding: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#dc2626" style="width: 24px; height: 24px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+          </svg>
+        </div>
+        <div>
+          <h2 style="margin: 0 0 8px 0; font-size: 1.25rem; font-weight: 700; color: #1e293b;">¿Eliminar Registro?</h2>
+          <p style="margin: 0; font-size: 0.95rem; line-height: 1.5; color: #64748b;">
+            Esta acción es permanente y eliminará este registro de raciones de la base de datos de forma irreversible.
+          </p>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 12px;">
+        <button (click)="closeDeleteModal()" style="padding: 10px 16px; border: 1px solid #e2e8f0; background: #fff; color: #334155; border-radius: 8px; font-weight: 500; cursor: pointer; font-size: 0.9rem;">
+          Cancelar
+        </button>
+        <button (click)="confirmDelete()" style="padding: 10px 16px; border: none; background: #dc2626; color: #fff; border-radius: 8px; font-weight: 500; cursor: pointer; font-size: 0.9rem;">
+          Eliminar Permanentemente
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

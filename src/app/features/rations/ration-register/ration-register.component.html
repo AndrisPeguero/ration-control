@@ -1,0 +1,49 @@
+<div class="page-wrapper">
+  
+  <header class="page-header">
+    <h1>Registrar Raciones</h1>
+    <p>Registre las raciones alimenticias repartidas en su sucursal</p>
+  </header>
+
+  <div class="feature-card">
+    
+    <div class="sucursal-badge">
+      <div class="sucursal-icon-box">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="building-icon">
+          <path d="M3 21h18M3 10h18M5 21V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14M9 10h2m2 0h2m-6 4h2m2 0h2"/>
+        </svg>
+      </div>
+      <div class="sucursal-info">
+        <span class="sucursal-label">SU COMEDOR / SUCURSAL</span>
+        <h3 class="sucursal-name">Sucursal Norte - Comedor Central</h3>
+      </div>
+    </div>
+
+    <form (ngSubmit)="onGuardarRegistro()" class="ration-form">
+      
+      <div class="form-group">
+        <label for="quantity">¿Cuántos platos o raciones se entregaron hoy?</label>
+        <div class="input-container">
+          <span class="prefix-hash">#</span>
+          <input 
+            type="number" 
+            id="quantity" 
+            name="quantity" 
+            [(ngModel)]="inputRations" 
+            placeholder="Escriba el número aquí (Ejemplo: 120)" 
+            required>
+        </div>
+      </div>
+
+      <div class="instruction-box">
+        <span class="bulb-icon">💡</span>
+        <p class="instruction-text">
+          <strong>Instrucción simple:</strong> Toque la caja blanca de arriba, escriba el número total con el teclado, y luego presione el botón azul de abajo que dice "Enviar".
+        </p>
+      </div>
+
+      <button type="submit" class="btn-submit-ration">Enviar</button>
+    </form>
+
+  </div>
+</div>

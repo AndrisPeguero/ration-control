@@ -1,0 +1,89 @@
+<div class="dashboard-container">
+  
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-svg">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h2>RationsControl</h2>
+        <p>Raciones de Comedores</p>
+      </div>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar-box">
+        <span class="avatar-icon">👤</span>
+      </div>
+      <div class="user-meta">
+        <h4>{{ userName }}</h4>
+        <span class="role-indicator">● {{ userRole }}</span>
+      </div>
+    </div>
+
+    <div class="sidebar-branch">
+      <span class="branch-icon">🏢</span>
+      <span class="branch-text">{{ userBranch }}</span>
+    </div>
+
+    <nav class="sidebar-menu">
+      <a *ngIf="isAdmin" routerLink="/dashboard/general" routerLinkActive="active" class="menu-item">
+        <span class="menu-icon">📊</span>
+        Dashboard General
+      </a>
+
+      <a routerLink="/dashboard/register" routerLinkActive="active" class="menu-item">
+        <span class="menu-icon">➕</span>
+        Registrar Raciones
+      </a>
+
+      <a routerLink="/dashboard/history" routerLinkActive="active" class="menu-item">
+        <span class="menu-icon">📋</span>
+        Historial Diario
+      </a>
+
+      <a *ngIf="isAdmin" routerLink="/dashboard/reports" routerLinkActive="active" class="menu-item">
+        <span class="menu-icon">📈</span>
+        Análisis y Reportes
+      </a>
+      <a *ngIf="isAdmin" routerLink="/dashboard/users" routerLinkActive="active" class="menu-item">
+        <span class="menu-icon">👥</span>
+        Gestión de Usuarios
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button (click)="onLogout()" class="btn-logout">
+        <span class="logout-icon">➔</span>
+        Cerrar Sesión
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    
+    <header class="top-header">
+      <div class="header-left">
+        <span class="module-label">MÓDULO ACTIVO:</span>
+        <span class="module-badge">{{ currentModule }}</span>
+      </div>
+
+      <div class="header-center"></div>
+
+      <div class="header-right">
+        <div class="profile-pill">
+          <span class="pill-avatar">🌙</span>
+          <div class="pill-meta">
+            <span class="pill-username">@{{ userUsername }}</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content-body">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

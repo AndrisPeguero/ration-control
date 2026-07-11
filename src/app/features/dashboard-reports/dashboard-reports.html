@@ -1,0 +1,130 @@
+<div class="panel-container">
+  
+  <div class="panel-header">
+    <div class="header-titles">
+      <h1>Análisis y Reportes</h1>
+      <p>Genere análisis avanzados, filtre históricos y descargue reportes ejecutivos</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary" type="button">📄 Exportar Excel</button>
+      <button class="btn-primary" type="button">📕 Generar PDF</button>
+    </div>
+  </div>
+
+  <div class="filter-card-section">
+    <div class="filter-section-title">
+      <span>📅 Rango de Fechas y Sucursal de Consulta</span>
+    </div>
+    <form [formGroup]="filterForm" class="filter-form-grid">
+      <div class="input-filter-group">
+        <label>FECHA INICIAL</label>
+        <input type="date" formControlName="fechaInicial">
+      </div>
+
+      <div class="input-filter-group">
+        <label>FECHA FINAL</label>
+        <input type="date" formControlName="fechaFinal">
+      </div>
+
+      <div class="input-filter-group">
+        <label>SUCURSAL</label>
+        <select formControlName="sucursal">
+          <option value="Todas las sucursales">Todas las sucursales</option>
+          <option *ngFor="let suc of sucursalesList" [value]="suc">{{ suc }}</option>
+        </select>
+      </div>
+      
+      <div class="filter-reset-wrapper">
+        <button type="button" (click)="resetFilters()" class="btn-reset-link">🔄 Restablecer Filtros</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="metrics-reports-grid">
+    
+    <div class="report-metric-card">
+      <span class="rep-label">SUMA RACIONES REPARTIDAS</span>
+      <h2>{{ totalRations | number }}</h2>
+      <p class="rep-sub">En {{ activeDaysCount }} días de servicio registrados.</p>
+    </div>
+
+    <div class="report-metric-card">
+      <span class="rep-label">PROMEDIO DIARIO</span>
+      <h2>{{ dailyAverage | number }}</h2>
+      <p class="rep-sub">↗ Raciones / día promedio.</p>
+    </div>
+
+    <div class="report-metric-card">
+      <span class="rep-label">MAYOR CONSUMIDOR</span>
+      <h2 class="text-highlight-blue">{{ mayorConsumidor }}</h2>
+      <p class="rep-sub" *ngIf="mayorConsumidor !== 'Ninguno'">↗ Acumulado: {{ mayorConsumidorCant | number }} raciones.</p>
+      <p class="rep-sub" *ngIf="mayorConsumidor === 'Ninguno'">↗ Acumulado: 0 raciones.</p>
+    </div>
+
+    <div class="report-metric-card">
+      <span class="rep-label">MENOR CONSUMIDOR</span>
+      <h2 class="text-highlight-orange">{{ menorConsumidor }}</h2>
+      <p class="rep-sub" *ngIf="menorConsumidor !== 'Ninguno'">↘ Acumulado: {{ menorConsumidorCant | number }} raciones.</p>
+      <p class="rep-sub" *ngIf="menorConsumidor === 'Ninguno'">↘ Acumulado: 0 raciones.</p>
+    </div>
+
+  </div>
+
+  <div class="reports-layout-split">
+    
+    <div class="split-left-card">
+      <h3>Comparación de Raciones Acumuladas</h3>
+      <p class="split-sub">Volumen global acumulado por cada sucursal de comedor</p>
+      
+      <div class="custom-bars-container">
+        <div class="bar-row-item" *ngFor="let item of sucursalesMetricas">
+          <span class="bar-suc-name">🏢 {{ item.nombre }}</span>
+          <div class="bar-track-bg">
+            <div class="bar-fill-progress" [style.width.%]="item.porcentaje">
+              <span class="bar-percentage-tag">{{ item.porcentaje }}%</span>
+            </div>
+          </div>
+          <span class="bar-total-count">{{ item.total | number }}</span>
+        </div>
+
+        <div class="no-records-split-message" *ngIf="sucursalesMetricas.length === 0">
+          <div class="bar-row-item">
+            <span class="bar-suc-name">🏢 Sucursal Norte</span>
+            <div class="bar-track-bg"><div class="bar-fill-progress base-zero" style="width: 8%">0%</div></div>
+            <span class="bar-total-count">0</span>
+          </div>
+          <div class="bar-row-item">
+            <span class="bar-suc-name">🏢 Sucursal Sur</span>
+            <div class="bar-track-bg"><div class="bar-fill-progress base-zero" style="width: 8%">0%</div></div>
+            <span class="bar-total-count">0</span>
+          </div>
+          <p class="text-center-muted-alert">No hay datos que coincidan con los filtros seleccionados.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="split-right-card">
+      <h3>Resumen de Eficiencia</h3>
+      <p class="split-sub">Métricas de actividad registradas</p>
+
+      <div class="efficiency-list-wrapper">
+        <div class="efficiency-item" *ngFor="let item of sucursalesMetricas">
+          <div class="eff-header">
+            <span class="eff-name">{{ item.nombre }}</span>
+            <span class="eff-count">{{ item.total | number }} raciones</span>
+          </div>
+          <div class="eff-footer">
+            <span class="eff-days">{{ item.diasActivos }} días de registro</span>
+            <span class="eff-avg">Promedio: {{ item.promedio }}/día</span>
+          </div>
+        </div>
+
+        <div class="efficiency-empty-state" *ngIf="sucursalesMetricas.length === 0">
+          <p>Ninguna métrica activa en este periodo.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

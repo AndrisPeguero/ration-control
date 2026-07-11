@@ -1,0 +1,270 @@
+/* --- dashboard-general.component.css - DISEÑO IDÉNTICO AL BOCETO --- */
+
+:host {
+  display: block;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.panel-container {
+  /* Fondo claro como el boceto, no azul oscuro */
+  background-color: #f4f6f8; 
+  min-height: 100vh;
+  padding: 32px;
+  color: #333333; /* Texto oscuro */
+}
+
+/* --- 1. Encabezado del Panel --- */
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.header-titles h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  color: #1a1a1a;
+}
+
+.header-titles p {
+  margin: 0;
+  color: #6c757d;
+  font-size: 14px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #495057;
+  border: 1px solid #ced4da;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: #f8f9fa;
+}
+
+.btn-primary {
+  background-color: #0061f2; /* Azul brillante del boceto */
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: #004dc2;
+}
+
+
+/* --- 2. Tarjetas de Métricas Superiores --- */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.metric-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03); /* Sombra suave */
+}
+
+.metric-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8c98a4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.metric-content h2 {
+  font-size: 36px;
+  font-weight: 800;
+  margin: 10px 0 6px 0;
+  color: #1a1a1a;
+}
+
+.metric-sub {
+  margin: 0;
+  font-size: 13px;
+  color: #6c757d;
+}
+
+/* Contenedor de iconos redondos */
+.metric-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+}
+
+.icon-rations {
+  background-color: rgba(0, 97, 242, 0.08); /* Fondo azul suave */
+  color: #0061f2;
+}
+
+.icon-average {
+  background-color: rgba(0, 201, 167, 0.08); /* Fondo verde suave */
+  color: #00c9a7;
+}
+
+.icon-days {
+  background-color: rgba(246, 178, 12, 0.08); /* Fondo naranja suave */
+  color: #f6b20c;
+}
+
+
+/* --- 3. Sección Central: Gráficos --- */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.chart-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.chart-card h3 {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.chart-sub {
+  margin: 0 0 24px 0;
+  font-size: 14px;
+  color: #6c757d;
+}
+
+
+/* --- 4. Sección de Participación (Lista de Progreso) --- */
+.progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.progress-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #495057;
+}
+
+.progress-labels strong {
+  color: #1a1a1a;
+  font-weight: 700;
+}
+
+.progress-bar-bg {
+  background-color: #e9ecef;
+  height: 8px;
+  border-radius: 10px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+}
+
+
+/* --- 5. Tabla de Registros Recientes --- */
+.table-section-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.table-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.table-title h3 {
+  margin: 0 0 4px 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.table-title p {
+  margin: 0;
+  font-size: 14px;
+  color: #6c757d;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: #0061f2;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.custom-table th {
+  text-align: left;
+  padding: 14px 18px;
+  color: #8c98a4;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.custom-table td {
+  padding: 18px;
+  border-bottom: 1px solid #e9ecef;
+  font-size: 15px;
+  color: #495057;
+}
+
+.custom-table tr:last-child td {
+  border-bottom: none;
+}
+
+.text-right { text-align: right; }
+.font-medium { font-weight: 500; }
+.font-bold { font-weight: 700; }
+.count-cell { color: #0061f2; }
