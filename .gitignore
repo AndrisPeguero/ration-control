@@ -42,3 +42,24 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# .NET / C#
+**/bin/
+**/obj/
+*.user
+*.suo
+
+# Visual Studio
+.vs/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Local ASP.NET configuration
+**/appsettings.Development.json
+**/appsettings.json
+
+# Proyecto independiente antiguo
+Back-End/MauiApp1/
