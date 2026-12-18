@@ -1,59 +1,44 @@
 # RationControl
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.5.
+Sistema web orientado al control de raciones, usuarios y sucursales, con herramientas de consulta y visualización de información operativa.
 
-## Development server
+**Angular · TypeScript · .NET 8 · C# · SQL Server · Chart.js**
 
-To start a local development server, run:
+## Funcionalidades
 
-```bash
-ng serve
-```
+- Registro e historial de raciones.
+- Paneles de indicadores y reportes con filtros.
+- Gestión de usuarios y navegación diferenciada por roles.
+- API para administrar raciones, usuarios y sucursales.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Arquitectura y tecnologías
 
-## Code scaffolding
+| Componente | Tecnología y responsabilidad |
+| --- | --- |
+| Frontend (`src/app/`) | Angular, TypeScript, RxJS, formularios, enrutamiento y gráficos Chart.js / ng2-charts. |
+| API (`Back-End/RationsControl.API/`) | ASP.NET Core Web API, controladores REST, DTOs y Swagger. |
+| Datos (`Back-End/RationsControl.Data/`) | Entity Framework Core, SQL Server, entidades y migraciones. |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+El repositorio incluye la interfaz y la API. Algunos módulos del frontend utilizan almacenamiento local en esta versión, por lo que la presencia de la API no implica que todas las operaciones estén conectadas a ella.
 
-```bash
-ng generate component component-name
-```
+## Desarrollo local
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Instala las dependencias del frontend y ejecuta:
 
 ```bash
-ng build
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Angular se sirve en `http://localhost:4200/`. Para trabajar con la API, abre su solución .NET, configura una base de datos local mediante las opciones de `appsettings.example.json` y utiliza Swagger para examinar sus endpoints. No publiques credenciales ni datos reales en la configuración.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Compilación y pruebas
 
 ```bash
-ng test
+npm run build
+npm test
 ```
 
-## Running end-to-end tests
+Se conserva la configuración de Angular CLI y Vitest incluida en el proyecto. Consulta la [documentación de Angular CLI](https://angular.dev/tools/cli) para conocer los comandos de generación de componentes y desarrollo.
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Proyecto desarrollado individualmente durante una pasantía de desarrollo de software.
